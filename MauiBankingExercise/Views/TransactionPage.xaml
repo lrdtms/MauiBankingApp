@@ -24,6 +24,7 @@
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
+            <Button Text="Add Transaction" Clicked="OnAddTransactionClicked"/>
         </VerticalStackLayout>
     </ContentPage.Content>
 </ContentPage>

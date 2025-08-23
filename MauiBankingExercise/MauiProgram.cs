@@ -16,6 +16,7 @@ namespace MauiBankingExercise
 
             builder
                 .UseMauiApp<App>()
+                
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -39,6 +40,7 @@ namespace MauiBankingExercise
             builder.Services.AddTransient<CustomerSelectionPage>();
             builder.Services.AddTransient<CustomerDashboardPage>();
             builder.Services.AddTransient<TransactionPage>();
+            builder.Services.AddTransient<AddTransactionPage>();
 
 #if DEBUG
             builder.Logging.AddDebug();

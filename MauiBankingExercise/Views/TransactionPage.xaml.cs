@@ -21,5 +21,22 @@ namespace MauiBankingExercise.Views
             base.OnAppearing();
             BindingContext = new TransactionViewModel(_databaseService, AccountId);
         }
+
+        private async void OnAddTransactionClicked(object sender, EventArgs e)
+        {
+            // Resolve the page via DI
+            var page = App.Services.GetService<AddTransactionPage>();
+
+            if (page == null)
+                return;
+
+            // Set the AccountId for the new page
+            page.AccountId = AccountId;
+
+            // Navigate to the AddTransactionPage
+            await Navigation.PushAsync(page);
+        }
+
+
     }
 }
