@@ -1,0 +1,29 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MauiBankingExercise.ViewModel"
+             x:Class="MauiBankingExercise.Views.CustomerDashboardPage"
+             Title="Customer Dashboard">
+
+    <ContentPage.Content>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            <Label Text="Customer Accounts"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center" />
+
+            <CollectionView ItemsSource="{Binding Accounts}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="10" Margin="5" BackgroundColor="#f0f0f0">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding AccountNumber}" FontSize="18" FontAttributes="Bold"/>
+                                <Label Text="{Binding AccountBalance, StringFormat='Balance: {0:C}'}" FontSize="16"/>
+                                <Label Text="{Binding DateOpened, StringFormat='Opened: {0:MMM dd, yyyy}'}" FontSize="14"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ContentPage.Content>
+</ContentPage>
