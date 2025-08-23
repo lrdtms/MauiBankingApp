@@ -1,14 +1,25 @@
 using MauiBankingExercise.Services;
 using MauiBankingExercise.ViewModel;
 
-namespace MauiBankingExercise.Views;
-
-public partial class TransactionPage : ContentPage
+namespace MauiBankingExercise.Views
 {
-	public TransactionPage(DataBaseService databaseService, int customerId)
-	{
-		InitializeComponent();
-        // Inject database service and customerId into the ViewModel
-        BindingContext = new TransactionViewModel(databaseService, customerId);
+    [QueryProperty(nameof(AccountId), "AccountId")]
+    public partial class TransactionPage : ContentPage
+    {
+        private readonly DataBaseService _databaseService;
+
+        public int AccountId { get; set; }
+
+        public TransactionPage(DataBaseService databaseService)
+        {
+            InitializeComponent();
+            _databaseService = databaseService;
+        }
+
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+            BindingContext = new TransactionViewModel(_databaseService, AccountId);
+        }
     }
 }

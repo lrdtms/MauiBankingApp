@@ -12,14 +12,16 @@
                FontAttributes="Bold"
                HorizontalOptions="Center" />
 
-        <CollectionView ItemsSource="{Binding Customers}" Margin="0,20,0,0">
+        <CollectionView ItemsSource="{Binding Customers}" SelectionMode="Single"
+                SelectionChanged="OnCustomerSelected" Margin="0,20,0,0">
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Border Margin="5" Padding="10" BackgroundColor="#f0f0f0">
-                        <Label Text="{Binding .}" FontSize="18"/>
+                        <Label Text="{Binding FirstName}" FontSize="18"/>
                     </Border>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
+
     </VerticalStackLayout>
 </ContentPage>

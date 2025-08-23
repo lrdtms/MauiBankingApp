@@ -27,7 +27,7 @@ namespace MauiBankingExercise
             var sqliteConnection = new SQLiteConnection(dbPath);
 
             // Seed database (once at startup)
-            BankingSeeder.Seed(sqliteConnection);
+            //BankingSeeder.Seed(sqliteConnection);
 
             // Register singleton using the connection
             builder.Services.AddSingleton<DataBaseService>(s => new DataBaseService(sqliteConnection));

@@ -1,4 +1,5 @@
-﻿using MauiBankingExercise.Services;
+﻿using MauiBankingExercise.Models;
+using MauiBankingExercise.Services;
 using System.Collections.ObjectModel;
 
 namespace MauiBankingExercise.ViewModel
@@ -6,22 +7,22 @@ namespace MauiBankingExercise.ViewModel
     public class CustomerSelectionViewModel
     {
         private readonly DataBaseService _databaseService;
-        public ObservableCollection<string> Customers { get; set; }
+        public ObservableCollection<Customer> Customers { get; set; }
 
         public CustomerSelectionViewModel(DataBaseService databaseService)
         {
             _databaseService = databaseService;
-            Customers = new ObservableCollection<string>();
+            Customers = new ObservableCollection<Customer>();
 
             LoadCustomers();
         }
 
         private void LoadCustomers()
         {
-            var customerList = _databaseService.GetCustomerNames();
-            foreach (var (firstName, lastName) in customerList)
+            var customerList = _databaseService.Connection.Table<Customer>().ToList();
+            foreach (var customer in customerList)
             {
-                Customers.Add($"{firstName} {lastName}");
+                Customers.Add(customer);
             }
         }
     }

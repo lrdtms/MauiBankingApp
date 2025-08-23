@@ -1,4 +1,5 @@
 ﻿using MauiBankingExercise.Services;
+using MauiBankingExercise.Views;
 using SQLite;
 using System.IO;
 
@@ -6,10 +7,11 @@ namespace MauiBankingExercise
 {
     public partial class App : Application
     {
-        public App()
+        public static IServiceProvider Services { get; private set; }
+        public App(IServiceProvider serviceProvider)
         {
             InitializeComponent();
-
+            Services = serviceProvider;
             // Define DB path
             string dbPath = Path.Combine(FileSystem.AppDataDirectory, "MauiBankDatabase.db3");
 
@@ -17,12 +19,17 @@ namespace MauiBankingExercise
             var sqliteConnection = new SQLiteConnection(dbPath);
 
             // Seed database (creates tables + inserts data)
-            BankingSeeder.Seed(sqliteConnection);
+            //BankingSeeder.Seed(sqliteConnection);
 
             // Inject connection into service
             var dbService = new DataBaseService(sqliteConnection);
 
             MainPage = new AppShell();
+
+            // Register routes for navigation
+            Routing.RegisterRoute(nameof(CustomerSelectionPage), typeof(CustomerSelectionPage));
+            Routing.RegisterRoute(nameof(CustomerDashboardPage), typeof(CustomerDashboardPage));
+            Routing.RegisterRoute(nameof(TransactionPage), typeof(TransactionPage));
         }
     }
 }

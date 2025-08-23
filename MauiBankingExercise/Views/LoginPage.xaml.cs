@@ -8,7 +8,7 @@ public partial class LoginPage : ContentPage
 	}
     private async void OnNextPageClicked(object sender, EventArgs e)
     {
-        // Replace NextPage with your actual page
+        // Navigate to CustomerSelectionPage via Shell
         await Shell.Current.GoToAsync(nameof(CustomerSelectionPage));
     }
 }

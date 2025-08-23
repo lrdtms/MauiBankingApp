@@ -7,13 +7,14 @@ namespace MauiBankingExercise.ViewModel
     public class TransactionViewModel
     {
         private readonly DataBaseService _databaseService;
-        private readonly int _customerId;
+        private readonly int _accountId;
+
         public ObservableCollection<Transaction> Transactions { get; set; }
 
-        public TransactionViewModel(DataBaseService databaseService, int customerId)
+        public TransactionViewModel(DataBaseService databaseService, int accountId)
         {
             _databaseService = databaseService;
-            _customerId = customerId;
+            _accountId = accountId;
             Transactions = new ObservableCollection<Transaction>();
 
             LoadTransactions();
@@ -21,11 +22,24 @@ namespace MauiBankingExercise.ViewModel
 
         private void LoadTransactions()
         {
-            var transactionList = _databaseService.GetTransactionsByCustomerId(_customerId);
+            var transactionList = _databaseService.GetTransactionsByAccountId(_accountId);
+            Transactions.Clear();
             foreach (var t in transactionList)
             {
                 Transactions.Add(t);
             }
+        }
+
+        // Optional: dynamically add new transactions
+        public void AddTransaction(Transaction transaction)
+        {
+            _databaseService.AddTransaction(
+                transaction.AccountId,
+                transaction.TransactionTypeId,
+                transaction.Amount,
+                transaction.Description);
+
+            Transactions.Add(transaction); // Updates UI automatically
         }
     }
 }

@@ -7,25 +7,8 @@
     Title="MauiBankingExercise">
 
     <!-- TabBar for simple testing -->
-    <TabBar>
-        <ShellContent
-            Title="Login"
-            ContentTemplate="{DataTemplate local:LoginPage}"
-            Route="LoginPage" />
-
-        <ShellContent
-            Title="Customers"
-            ContentTemplate="{DataTemplate local:CustomerSelectionPage}"
-            Route="CustomerSelectionPage" />
-
-        <ShellContent
-            Title="Dashboard"
-            ContentTemplate="{DataTemplate local:CustomerDashboardPage}"
-            Route="CustomerDashboardPage" />
-
-        <ShellContent
-            Title="Transactions"
-            ContentTemplate="{DataTemplate local:TransactionPage}"
-            Route="TransactionPage" />
-    </TabBar>
+    <ShellContent
+        Title="Login"
+        ContentTemplate="{DataTemplate local:LoginPage}"
+        Route="LoginPage" />
 </Shell>

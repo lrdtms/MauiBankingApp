@@ -62,5 +62,14 @@ namespace MauiBankingExercise.Services
             _db.Insert(transaction);
             return transaction;
         }
+
+        public List<Transaction> GetTransactionsByAccountId(int accountId)
+        {
+            return _db.Table<Transaction>()
+                      .Where(t => t.AccountId == accountId)
+                      .OrderByDescending(t => t.TransactionDate)
+                      .ToList();
+        }
+
     }
 }

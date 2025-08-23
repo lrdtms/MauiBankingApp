@@ -11,7 +11,9 @@
                    FontAttributes="Bold"
                    HorizontalOptions="Center" />
 
-            <CollectionView ItemsSource="{Binding Accounts}">
+            <CollectionView ItemsSource="{Binding Accounts}"
+                SelectionMode="Single"
+                SelectionChanged="OnAccountSelected">
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Border Padding="10" Margin="5" BackgroundColor="#f0f0f0">
@@ -24,6 +26,7 @@
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
+
         </VerticalStackLayout>
     </ContentPage.Content>
 </ContentPage>

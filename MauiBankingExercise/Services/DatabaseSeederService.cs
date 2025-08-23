@@ -1,4 +1,4 @@
-﻿using MauiBankingExercise.Models;
+﻿/*using MauiBankingExercise.Models;
 using SQLite;
 using System;
 using System.Collections.Generic;
@@ -215,4 +215,4 @@ namespace MauiBankingExercise.Services
             Console.WriteLine("Database seeded with fake banking data.");
         }
     }
-}
+}*/
