@@ -16,18 +16,17 @@ namespace MauiBankingExercise
 
             builder
                 .UseMauiApp<App>()
-                
                 .ConfigureFonts(fonts =>
                 {
                     fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
-            // Define DB path and create connection
-            string dbPath = Path.Combine(FileSystem.AppDataDirectory, "MauiBankDatabase.db3");
+            // Use the same DB path as App.xaml.cs
+            string dbPath = Path.Combine(FileSystem.AppDataDirectory, "banking.db");
             var sqliteConnection = new SQLiteConnection(dbPath);
 
-            // Seed database (once at startup)
+            // Optionally seed database here (uncomment if you want to seed only once)
             //BankingSeeder.Seed(sqliteConnection);
 
             // Register singleton using the connection

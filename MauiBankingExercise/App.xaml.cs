@@ -12,19 +12,29 @@ namespace MauiBankingExercise
         {
             InitializeComponent();
             Services = serviceProvider;
-            // Define DB path
-            string dbPath = Path.Combine(FileSystem.AppDataDirectory, "MauiBankDatabase.db3");
+            try
+            {
+                // Define DB path
+                string dbPath = Path.Combine(FileSystem.AppDataDirectory, "banking.db");
+                Console.WriteLine($"Database Path: {dbPath}");
 
-            // Create synchronous SQLite connection
-            var sqliteConnection = new SQLiteConnection(dbPath);
+                // Create synchronous SQLite connection
+                var connection = new SQLiteConnection(dbPath, SQLiteOpenFlags.Create | SQLiteOpenFlags.ReadWrite);
+                Console.WriteLine("Database connection created");
 
-            // Seed database (creates tables + inserts data)
-            //BankingSeeder.Seed(sqliteConnection);
+                // Inject connection into service
+                var dbService = new DataBaseService(connection);
+                BankingSeeder.Seed(connection);
+                Console.WriteLine("Database seeded successfully");
 
-            // Inject connection into service
-            var dbService = new DataBaseService(sqliteConnection);
-
-            MainPage = new AppShell();
+                MainPage = new AppShell();
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error initializing database: {ex.Message}");
+                Console.WriteLine($"Stack Trace: {ex.StackTrace}");
+                throw; // Rethrow to let the application crash report handle it
+            }
 
             // Register routes for navigation
             Routing.RegisterRoute(nameof(CustomerSelectionPage), typeof(CustomerSelectionPage));
